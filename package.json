@@ -1,0 +1,15 @@
+{
+  "name": "narutobrowserkuro",
+  "version": "1.2.0",
+  "description": "Naruto Online Browser Kuro",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "author": "",
+  "license": "MIT",
+  "type": "commonjs",
+  "devDependencies": {
+    "electron": "11.5.0"
+  }
+}

@@ -1,0 +1,2076 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>
+        NarutoBrowserKuro
+    </title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+
+            margin: 0;
+
+            padding: 0;
+
+            width: 100%;
+
+            height: 100%;
+
+            font-family:
+                Arial,
+                Helvetica,
+                sans-serif;
+
+            background: #111;
+
+            color: #fff;
+        }
+
+        body {
+
+            overflow: hidden;
+        }
+
+        /* ================================================== */
+        /* CONTENEDOR PRINCIPAL */
+        /* ================================================== */
+
+        .container {
+
+            width: 100%;
+
+            height: 100%;
+
+            padding: 20px 25px;
+
+            display: flex;
+
+            flex-direction: column;
+        }
+
+        /* ================================================== */
+        /* CABECERA */
+        /* ================================================== */
+
+        .header {
+
+            flex-shrink: 0;
+
+            margin-bottom: 15px;
+        }
+
+        /* ================================================== */
+        /* TITULO KURO */
+        /* ================================================== */
+
+        h1 {
+
+            margin: 0;
+
+            font-family:
+                Impact,
+                "Arial Black",
+                Arial,
+                Helvetica,
+                sans-serif;
+
+            font-size: 38px;
+
+            font-weight: 900;
+
+            font-style: italic;
+
+            letter-spacing: 1px;
+
+            line-height: 1;
+
+            text-transform: uppercase;
+
+            color: #f2f2f2;
+
+            text-shadow:
+                3px 3px 0 #000,
+                5px 5px 10px rgba(
+                    0,
+                    0,
+                    0,
+                    0.75
+                );
+
+            transform:
+                skewX(-4deg);
+
+            transform-origin:
+                left center;
+        }
+
+        .title-naruto {
+
+            color: #ff8500;
+
+        }
+
+        .title-browser {
+
+            color: #f2f2f2;
+
+        }
+
+        .title-kuro {
+
+            color: #e04432;
+
+        }
+
+        /* ================================================== */
+        /* REDES SOCIALES */
+        /* ================================================== */
+
+        .header-top {
+
+            width: 100%;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 20px;
+        }
+
+        .social-links {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 6px;
+
+            margin-top: 2px;
+
+            flex-shrink: 0;
+        }
+
+        .social-button {
+
+            height: 30px;
+
+            padding: 0 11px;
+
+            background: #1b1b1b;
+
+            color: #999;
+
+            border: 1px solid #333;
+
+            border-radius: 5px;
+
+            font-family:
+                Arial,
+                Helvetica,
+                sans-serif;
+
+            font-size: 11px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            transition:
+                background 0.15s,
+                border-color 0.15s,
+                color 0.15s;
+        }
+
+        .social-button:hover {
+
+            background: #292929;
+
+            color: #fff;
+
+            border-color: #555;
+        }
+
+        .social-button:active {
+
+            background: #151515;
+        }
+
+        .youtube-button:hover {
+
+            border-color: #666;
+        }
+
+        .patreon-button:hover {
+
+            border-color: #666;
+        }
+
+        .subtitle {
+
+            margin-top: 7px;
+
+            color: #999;
+
+            font-size: 13px;
+        }
+
+        /* ================================================== */
+        /* CUENTAS */
+        /* ================================================== */
+
+        .accounts {
+
+            flex: 1;
+
+            min-height: 0;
+
+            overflow-y: auto;
+
+            padding-right: 5px;
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 6px;
+        }
+
+        .accounts::-webkit-scrollbar {
+
+            width: 7px;
+        }
+
+        .accounts::-webkit-scrollbar-track {
+
+            background: #161616;
+        }
+
+        .accounts::-webkit-scrollbar-thumb {
+
+            background: #444;
+
+            border-radius: 5px;
+        }
+
+        .accounts::-webkit-scrollbar-thumb:hover {
+
+            background: #555;
+        }
+
+        /* ================================================== */
+        /* CUENTA */
+        /* ================================================== */
+
+        .account {
+
+            flex-shrink: 0;
+
+            min-height: 68px;
+
+            padding: 9px 11px;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            background: #1b1b1b;
+
+            border: 1px solid #333;
+
+            border-radius: 6px;
+
+            transition:
+                background 0.15s,
+                border-color 0.15s;
+        }
+
+        .account:hover {
+
+            background: #202020;
+
+            border-color: #444;
+        }
+
+        /* ================================================== */
+        /* CHECKBOX */
+        /* ================================================== */
+
+        .account-checkbox {
+
+            flex-shrink: 0;
+
+            width: 18px;
+
+            height: 18px;
+
+            margin: 0;
+
+            cursor: pointer;
+        }
+
+        /* ================================================== */
+        /* INFORMACIÓN */
+        /* ================================================== */
+
+        .account-info {
+
+            flex: 1;
+
+            min-width: 0;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 14px;
+        }
+
+        .identity {
+
+            width: 190px;
+
+            min-width: 150px;
+
+            overflow: hidden;
+        }
+
+        .account-name {
+
+            font-size: 14px;
+
+            font-weight: bold;
+
+            white-space: nowrap;
+
+            overflow: hidden;
+
+            text-overflow: ellipsis;
+        }
+
+        /* ================================================== */
+        /* CORREO */
+        /* ================================================== */
+
+        .username-container {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 5px;
+
+            margin-top: 3px;
+
+            min-width: 0;
+        }
+
+        .account-username {
+
+            flex: 1;
+
+            min-width: 0;
+
+            color: #888;
+
+            font-size: 11px;
+
+            white-space: nowrap;
+
+            overflow: hidden;
+
+            text-overflow: ellipsis;
+        }
+
+        .toggle-email-button {
+
+            flex-shrink: 0;
+
+            width: 22px;
+
+            height: 18px;
+
+            padding: 0;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            background: transparent;
+
+            color: #777;
+
+            border: none;
+
+            border-radius: 3px;
+
+            font-size: 11px;
+
+            line-height: 1;
+
+            cursor: pointer;
+        }
+
+        .toggle-email-button:hover {
+
+            background: #292929;
+
+            color: #ddd;
+        }
+
+        /* ================================================== */
+        /* CONFIGURACIÓN */
+        /* ================================================== */
+
+        .settings-row {
+
+            flex: 1;
+
+            min-width: 0;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+        }
+
+        .setting {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 5px;
+
+            white-space: nowrap;
+        }
+
+        .setting-label {
+
+            color: #777;
+
+            font-size: 11px;
+        }
+
+        /* ================================================== */
+        /* REGIÓN */
+        /* ================================================== */
+
+        .region-select {
+
+            width: 105px;
+
+            height: 30px;
+
+            padding: 0 7px;
+
+            background: #111;
+
+            color: #fff;
+
+            border: 1px solid #3d3d3d;
+
+            border-radius: 4px;
+
+            font-size: 12px;
+
+            outline: none;
+
+            cursor: pointer;
+        }
+
+        .region-select:focus {
+
+            border-color: #e85d04;
+        }
+
+        /* ================================================== */
+        /* SERVIDOR */
+        /* ================================================== */
+
+        .server-input {
+
+            width: 70px;
+
+            height: 30px;
+
+            padding: 0 7px;
+
+            background: #111;
+
+            color: #fff;
+
+            border: 1px solid #3d3d3d;
+
+            border-radius: 4px;
+
+            font-size: 12px;
+
+            outline: none;
+        }
+
+        .server-input:focus {
+
+            border-color: #e85d04;
+        }
+
+        /* ================================================== */
+        /* BOTÓN GUARDAR */
+        /* ================================================== */
+
+        .save-server-button {
+
+            height: 30px;
+
+            padding: 0 9px;
+
+            background: #292929;
+
+            color: #ddd;
+
+            border: 1px solid #444;
+
+            border-radius: 4px;
+
+            font-size: 11px;
+
+            cursor: pointer;
+        }
+
+        .save-server-button:hover {
+
+            background: #383838;
+        }
+
+        .save-server-button.saved {
+
+            background: #214d2d;
+
+            border-color: #357a46;
+        }
+
+        /* ================================================== */
+        /* ELIMINAR */
+        /* ================================================== */
+
+        .delete-button {
+
+            flex-shrink: 0;
+
+            height: 30px;
+
+            padding: 0 10px;
+
+            margin: 0;
+
+            background: #241717;
+
+            color: #e77;
+
+            border: 1px solid #633;
+
+            border-radius: 4px;
+
+            font-size: 11px;
+
+            cursor: pointer;
+        }
+
+        .delete-button:hover {
+
+            background: #421c1c;
+
+            color: #fff;
+        }
+
+        /* ================================================== */
+        /* CUENTAS VACÍAS */
+        /* ================================================== */
+
+        .empty {
+
+            padding: 30px;
+
+            text-align: center;
+
+            color: #777;
+
+            border: 1px dashed #444;
+
+            border-radius: 6px;
+        }
+
+        /* ================================================== */
+        /* BOTONES INFERIORES */
+        /* ================================================== */
+
+        .buttons {
+
+            flex-shrink: 0;
+
+            display: flex;
+
+            gap: 8px;
+
+            margin-top: 12px;
+        }
+
+        button {
+
+            border: none;
+
+            border-radius: 5px;
+
+            cursor: pointer;
+
+            font-family: inherit;
+        }
+
+        .primary {
+
+            flex: 1;
+
+            height: 40px;
+
+            background: #e85d04;
+
+            color: #fff;
+
+            font-size: 13px;
+
+            font-weight: bold;
+        }
+
+        .primary:hover {
+
+            background: #f06a0a;
+        }
+
+        .secondary {
+
+            height: 40px;
+
+            padding: 0 16px;
+
+            background: #292929;
+
+            color: #fff;
+
+            font-size: 12px;
+        }
+
+        .secondary:hover {
+
+            background: #383838;
+        }
+
+        /* ================================================== */
+        /* MODAL */
+        /* ================================================== */
+
+        .modal {
+
+            display: none;
+
+            position: fixed;
+
+            inset: 0;
+
+            z-index: 100;
+
+            align-items: center;
+
+            justify-content: center;
+
+            background:
+                rgba(
+                    0,
+                    0,
+                    0,
+                    0.78
+                );
+        }
+
+        .modal.visible {
+
+            display: flex;
+        }
+
+        .modal-box {
+
+            width: 400px;
+
+            padding: 22px;
+
+            background: #1c1c1c;
+
+            border: 1px solid #444;
+
+            border-radius: 8px;
+
+            box-shadow:
+                0 10px 40px
+                rgba(
+                    0,
+                    0,
+                    0,
+                    0.5
+                );
+        }
+
+        .modal-box h2 {
+
+            margin: 0 0 18px 0;
+
+            font-size: 19px;
+        }
+
+        .field {
+
+            margin-bottom: 13px;
+        }
+
+        .field label {
+
+            display: block;
+
+            margin-bottom: 5px;
+
+            color: #999;
+
+            font-size: 12px;
+        }
+
+        .field input,
+        .field select {
+
+            width: 100%;
+
+            height: 36px;
+
+            padding: 0 9px;
+
+            background: #111;
+
+            color: #fff;
+
+            border: 1px solid #444;
+
+            border-radius: 5px;
+
+            outline: none;
+
+            font-size: 12px;
+        }
+
+        .field input:focus,
+        .field select:focus {
+
+            border-color: #e85d04;
+        }
+
+        .password-container {
+
+            display: flex;
+
+            gap: 5px;
+        }
+
+        .password-container input {
+
+            flex: 1;
+        }
+
+        .show-password {
+
+            flex-shrink: 0;
+
+            padding: 0 10px;
+
+            background: #292929;
+
+            color: #fff;
+
+            border: 1px solid #444;
+
+            border-radius: 5px;
+
+            font-size: 11px;
+        }
+
+        .modal-buttons {
+
+            display: flex;
+
+            justify-content: flex-end;
+
+            gap: 8px;
+
+            margin-top: 18px;
+        }
+
+        /* ================================================== */
+        /* RESPONSIVE */
+        /* ================================================== */
+
+        @media (
+            max-width: 750px
+        ) {
+
+            .container {
+
+                padding: 15px;
+            }
+
+            .header-top {
+
+                align-items: flex-start;
+            }
+
+            .social-links {
+
+                gap: 4px;
+            }
+
+            .social-button {
+
+                padding: 0 7px;
+
+                font-size: 10px;
+            }
+
+            h1 {
+
+                font-size: 32px;
+
+            }
+
+            .identity {
+
+                width: 140px;
+
+                min-width: 120px;
+            }
+
+            .account-info {
+
+                gap: 8px;
+            }
+
+            .settings-row {
+
+                gap: 5px;
+            }
+
+            .setting-label {
+
+                display: none;
+            }
+
+            .region-select {
+
+                width: 90px;
+            }
+
+            .server-input {
+
+                width: 60px;
+            }
+
+            .save-server-button {
+
+                padding: 0 7px;
+            }
+
+            .delete-button {
+
+                padding: 0 7px;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- ================================================= -->
+        <!-- CABECERA -->
+        <!-- ================================================= -->
+
+        <div class="header">
+
+            <div class="header-top">
+
+                <h1>
+
+                    <span class="title-naruto">
+                        NARUTO
+                    </span>
+
+                    <span class="title-browser">
+                        BROWSER
+                    </span>
+
+                    <span class="title-kuro">
+                        KURO
+                    </span>
+
+                </h1>
+
+                <div class="social-links">
+
+                    <button
+                        id="youtubeButton"
+                        class="social-button youtube-button"
+                        type="button"
+                        title="Abrir canal de YouTube"
+                    >
+                        ▶ YouTube
+                    </button>
+
+                    <button
+                        id="patreonButton"
+                        class="social-button patreon-button"
+                        type="button"
+                        title="Abrir Patreon"
+                    >
+                        ♥ Patreon
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="subtitle">
+                Selecciona las cuentas que quieres iniciar
+            </div>
+
+        </div>
+
+        <!-- ================================================= -->
+        <!-- CUENTAS -->
+        <!-- ================================================= -->
+
+        <div
+            id="accounts"
+            class="accounts"
+        ></div>
+
+        <!-- ================================================= -->
+        <!-- BOTONES -->
+        <!-- ================================================= -->
+
+        <div class="buttons">
+
+            <button
+                id="addButton"
+                class="secondary"
+            >
+                + Agregar cuenta
+            </button>
+
+            <button
+                id="startButton"
+                class="primary"
+            >
+                Iniciar seleccionadas
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- ==================================================== -->
+    <!-- MODAL AGREGAR CUENTA -->
+    <!-- ==================================================== -->
+
+    <div
+        id="addModal"
+        class="modal"
+    >
+
+        <div class="modal-box">
+
+            <h2>
+                Agregar cuenta
+            </h2>
+
+            <div class="field">
+
+                <label>
+                    Nombre
+                </label>
+
+                <input
+                    id="accountName"
+                    type="text"
+                    placeholder="Ej: Cuenta principal"
+                    autocomplete="off"
+                >
+
+            </div>
+
+            <div class="field">
+
+                <label>
+                    Correo
+                </label>
+
+                <input
+                    id="accountUsername"
+                    type="email"
+                    placeholder="correo@ejemplo.com"
+                    autocomplete="off"
+                >
+
+            </div>
+
+            <div class="field">
+
+                <label>
+                    Contraseña
+                </label>
+
+                <div class="password-container">
+
+                    <input
+                        id="accountPassword"
+                        type="password"
+                        placeholder="Contraseña"
+                        autocomplete="new-password"
+                    >
+
+                    <button
+                        id="showPasswordButton"
+                        class="show-password"
+                        type="button"
+                    >
+                        Mostrar
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="field">
+
+                <label>
+                    Región
+                </label>
+
+                <select
+                    id="accountRegion"
+                >
+
+                    <option value="es">
+                        Español
+                    </option>
+
+                    <option value="en">
+                        English
+                    </option>
+
+                    <option value="pt">
+                        Português
+                    </option>
+
+                    <option value="fr">
+                        Français
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div class="modal-buttons">
+
+                <button
+                    id="cancelButton"
+                    class="secondary"
+                >
+                    Cancelar
+                </button>
+
+                <button
+                    id="saveButton"
+                    class="primary"
+                >
+                    Guardar cuenta
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        const {
+            ipcRenderer,
+            shell
+        } = require('electron');
+
+        const accountsContainer =
+            document.getElementById(
+                'accounts'
+            );
+
+        const addModal =
+            document.getElementById(
+                'addModal'
+            );
+
+        const accountName =
+            document.getElementById(
+                'accountName'
+            );
+
+        const accountUsername =
+            document.getElementById(
+                'accountUsername'
+            );
+
+        const accountPassword =
+            document.getElementById(
+                'accountPassword'
+            );
+
+        const accountRegion =
+            document.getElementById(
+                'accountRegion'
+            );
+
+        // ====================================================
+        // REDES SOCIALES
+        // ====================================================
+
+        const youtubeButton =
+            document.getElementById(
+                'youtubeButton'
+            );
+
+        const patreonButton =
+            document.getElementById(
+                'patreonButton'
+            );
+
+        // ====================================================
+        // YOUTUBE
+        // ====================================================
+
+        if (
+            youtubeButton
+        ) {
+
+            youtubeButton.addEventListener(
+                'click',
+                () => {
+
+                    shell.openExternal(
+                        'https://www.youtube.com/@KuroRyujin86'
+                    );
+
+                }
+            );
+        }
+
+        // ====================================================
+        // PATREON
+        // ====================================================
+
+        if (
+            patreonButton
+        ) {
+
+            patreonButton.addEventListener(
+                'click',
+                () => {
+
+                    shell.openExternal(
+                        'https://www.patreon.com/cw/u5189980'
+                    );
+
+                }
+            );
+        }
+
+        // ====================================================
+        // OCULTAR CORREO
+        // ====================================================
+
+        function maskEmail(
+            email
+        ) {
+
+            const value =
+                String(
+                    email || ''
+                );
+
+            if (
+                value.length <= 4
+            ) {
+
+                return value;
+            }
+
+            return (
+                value.substring(
+                    0,
+                    4
+                ) +
+                '*'.repeat(
+                    value.length - 4
+                )
+            );
+        }
+
+        // ====================================================
+        // CARGAR CUENTAS
+        // ====================================================
+
+        function loadAccounts() {
+
+            const accounts =
+                ipcRenderer.sendSync(
+                    'accounts:get'
+                );
+
+            accountsContainer.innerHTML = '';
+
+            if (
+                !accounts ||
+                accounts.length === 0
+            ) {
+
+                accountsContainer.innerHTML = `
+                    <div class="empty">
+                        No hay cuentas configuradas.
+                    </div>
+                `;
+
+                return;
+            }
+
+            accounts.forEach(
+                account => {
+
+                    // =========================================
+                    // CORREO OCULTO POR DEFECTO
+                    // =========================================
+
+                    let emailVisible =
+                        false;
+
+                    // =========================================
+                    // CONTENEDOR
+                    // =========================================
+
+                    const element =
+                        document.createElement(
+                            'div'
+                        );
+
+                    element.className =
+                        'account';
+
+                    // =========================================
+                    // CHECKBOX
+                    // =========================================
+
+                    const checkbox =
+                        document.createElement(
+                            'input'
+                        );
+
+                    checkbox.type =
+                        'checkbox';
+
+                    checkbox.className =
+                        'account-checkbox';
+
+                    checkbox.value =
+                        account.id;
+
+                    // =========================================
+                    // INFORMACIÓN
+                    // =========================================
+
+                    const info =
+                        document.createElement(
+                            'div'
+                        );
+
+                    info.className =
+                        'account-info';
+
+                    // =========================================
+                    // IDENTIDAD
+                    // =========================================
+
+                    const identity =
+                        document.createElement(
+                            'div'
+                        );
+
+                    identity.className =
+                        'identity';
+
+                    const name =
+                        document.createElement(
+                            'div'
+                        );
+
+                    name.className =
+                        'account-name';
+
+                    name.textContent =
+                        account.name;
+
+                    // =========================================
+                    // CONTENEDOR DEL CORREO
+                    // =========================================
+
+                    const usernameContainer =
+                        document.createElement(
+                            'div'
+                        );
+
+                    usernameContainer.className =
+                        'username-container';
+
+                    const username =
+                        document.createElement(
+                            'div'
+                        );
+
+                    username.className =
+                        'account-username';
+
+                    const originalUsername =
+                        account.username ||
+                        'Sin correo';
+
+                    username.textContent =
+                        maskEmail(
+                            originalUsername
+                        );
+
+                    // =========================================
+                    // BOTÓN MOSTRAR / OCULTAR
+                    // =========================================
+
+                    const toggleEmailButton =
+                        document.createElement(
+                            'button'
+                        );
+
+                    toggleEmailButton.className =
+                        'toggle-email-button';
+
+                    toggleEmailButton.type =
+                        'button';
+
+                    toggleEmailButton.textContent =
+                        '👁';
+
+                    toggleEmailButton.title =
+                        'Mostrar correo';
+
+                    toggleEmailButton.addEventListener(
+                        'click',
+                        event => {
+
+                            event.stopPropagation();
+
+                            emailVisible =
+                                !emailVisible;
+
+                            if (
+                                emailVisible
+                            ) {
+
+                                username.textContent =
+                                    originalUsername;
+
+                                toggleEmailButton.textContent =
+                                    '👁';
+
+                                toggleEmailButton.title =
+                                    'Ocultar correo';
+
+                            } else {
+
+                                username.textContent =
+                                    maskEmail(
+                                        originalUsername
+                                    );
+
+                                toggleEmailButton.textContent =
+                                    '👁';
+
+                                toggleEmailButton.title =
+                                    'Mostrar correo';
+                            }
+                        }
+                    );
+
+                    usernameContainer.appendChild(
+                        username
+                    );
+
+                    usernameContainer.appendChild(
+                        toggleEmailButton
+                    );
+
+                    identity.appendChild(
+                        name
+                    );
+
+                    identity.appendChild(
+                        usernameContainer
+                    );
+
+                    // =========================================
+                    // CONFIGURACIÓN
+                    // =========================================
+
+                    const settingsRow =
+                        document.createElement(
+                            'div'
+                        );
+
+                    settingsRow.className =
+                        'settings-row';
+
+                    // =========================================
+                    // REGIÓN
+                    // =========================================
+
+                    const regionSetting =
+                        document.createElement(
+                            'div'
+                        );
+
+                    regionSetting.className =
+                        'setting';
+
+                    const regionLabel =
+                        document.createElement(
+                            'span'
+                        );
+
+                    regionLabel.className =
+                        'setting-label';
+
+                    regionLabel.textContent =
+                        'Región:';
+
+                    const regionSelect =
+                        document.createElement(
+                            'select'
+                        );
+
+                    regionSelect.className =
+                        'region-select';
+
+                    const regions = [
+
+                        {
+                            value: 'es',
+                            text: 'Español'
+                        },
+
+                        {
+                            value: 'en',
+                            text: 'English'
+                        },
+
+                        {
+                            value: 'pt',
+                            text: 'Português'
+                        },
+
+                        {
+                            value: 'fr',
+                            text: 'Français'
+                        }
+
+                    ];
+
+                    regions.forEach(
+                        region => {
+
+                            const option =
+                                document.createElement(
+                                    'option'
+                                );
+
+                            option.value =
+                                region.value;
+
+                            option.textContent =
+                                region.text;
+
+                            regionSelect.appendChild(
+                                option
+                            );
+                        }
+                    );
+
+                    regionSelect.value =
+                        account.region || 'es';
+
+                    regionSelect.addEventListener(
+                        'change',
+                        () => {
+
+                            ipcRenderer.send(
+                                'accounts:set-region',
+                                {
+
+                                    accountId:
+                                        account.id,
+
+                                    region:
+                                        regionSelect.value
+                                }
+                            );
+                        }
+                    );
+
+                    regionSetting.appendChild(
+                        regionLabel
+                    );
+
+                    regionSetting.appendChild(
+                        regionSelect
+                    );
+
+                    // =========================================
+                    // SERVIDOR
+                    // =========================================
+
+                    const serverSetting =
+                        document.createElement(
+                            'div'
+                        );
+
+                    serverSetting.className =
+                        'setting';
+
+                    const serverLabel =
+                        document.createElement(
+                            'span'
+                        );
+
+                    serverLabel.className =
+                        'setting-label';
+
+                    serverLabel.textContent =
+                        'Servidor:';
+
+                    const serverInput =
+                        document.createElement(
+                            'input'
+                        );
+
+                    serverInput.className =
+                        'server-input';
+
+                    serverInput.type =
+                        'text';
+
+                    serverInput.value =
+                        account.lastServer || '';
+
+                    serverInput.placeholder =
+                        's748';
+
+                    serverInput.title =
+                        'Puedes escribir s748 o 748';
+
+                    const saveServerButton =
+                        document.createElement(
+                            'button'
+                        );
+
+                    saveServerButton.className =
+                        'save-server-button';
+
+                    saveServerButton.textContent =
+                        'Guardar';
+
+                    // =========================================
+                    // GUARDAR SERVIDOR
+                    // =========================================
+
+                    const saveServer =
+                        () => {
+
+                            const server =
+                                serverInput.value.trim();
+
+                            if (!server) {
+
+                                alert(
+                                    'Escribe un servidor.'
+                                );
+
+                                serverInput.focus();
+
+                                return;
+                            }
+
+                            ipcRenderer.send(
+                                'accounts:set-server',
+                                {
+
+                                    accountId:
+                                        account.id,
+
+                                    server:
+                                        server
+                                }
+                            );
+
+                            saveServerButton.classList.add(
+                                'saved'
+                            );
+
+                            setTimeout(
+                                () => {
+
+                                    saveServerButton.classList.remove(
+                                        'saved'
+                                    );
+
+                                },
+                                500
+                            );
+                        };
+
+                    saveServerButton.addEventListener(
+                        'click',
+                        event => {
+
+                            event.stopPropagation();
+
+                            saveServer();
+                        }
+                    );
+
+                    serverInput.addEventListener(
+                        'keydown',
+                        event => {
+
+                            if (
+                                event.key === 'Enter'
+                            ) {
+
+                                event.preventDefault();
+
+                                saveServer();
+                            }
+                        }
+                    );
+
+                    serverSetting.appendChild(
+                        serverLabel
+                    );
+
+                    serverSetting.appendChild(
+                        serverInput
+                    );
+
+                    serverSetting.appendChild(
+                        saveServerButton
+                    );
+
+                    // =========================================
+                    // ARMAR CONFIGURACIÓN
+                    // =========================================
+
+                    settingsRow.appendChild(
+                        regionSetting
+                    );
+
+                    settingsRow.appendChild(
+                        serverSetting
+                    );
+
+                    // =========================================
+                    // INFORMACIÓN COMPLETA
+                    // =========================================
+
+                    info.appendChild(
+                        identity
+                    );
+
+                    info.appendChild(
+                        settingsRow
+                    );
+
+                    // =========================================
+                    // ELIMINAR
+                    // =========================================
+
+                    const deleteButton =
+                        document.createElement(
+                            'button'
+                        );
+
+                    deleteButton.className =
+                        'delete-button';
+
+                    deleteButton.textContent =
+                        'Eliminar';
+
+                    deleteButton.addEventListener(
+                        'click',
+                        event => {
+
+                            event.stopPropagation();
+
+                            const confirmed =
+                                confirm(
+                                    `¿Quieres eliminar la cuenta "${account.name}"?`
+                                );
+
+                            if (!confirmed) {
+
+                                return;
+                            }
+
+                            ipcRenderer.send(
+                                'accounts:delete',
+                                account.id
+                            );
+                        }
+                    );
+
+                    // =========================================
+                    // ARMAR CUENTA
+                    // =========================================
+
+                    element.appendChild(
+                        checkbox
+                    );
+
+                    element.appendChild(
+                        info
+                    );
+
+                    element.appendChild(
+                        deleteButton
+                    );
+
+                    accountsContainer.appendChild(
+                        element
+                    );
+                }
+            );
+        }
+
+        // ====================================================
+        // AGREGAR CUENTA
+        // ====================================================
+
+        function openAddModal() {
+
+            accountName.value = '';
+
+            accountUsername.value = '';
+
+            accountPassword.value = '';
+
+            accountRegion.value =
+                'es';
+
+            accountPassword.type =
+                'password';
+
+            document
+                .getElementById(
+                    'showPasswordButton'
+                )
+                .textContent =
+                'Mostrar';
+
+            addModal.classList.add(
+                'visible'
+            );
+
+            setTimeout(
+                () => {
+
+                    accountName.focus();
+
+                },
+                50
+            );
+        }
+
+        function closeAddModal() {
+
+            addModal.classList.remove(
+                'visible'
+            );
+        }
+
+        // ====================================================
+        // GUARDAR CUENTA
+        // ====================================================
+
+        function saveAccount() {
+
+            const name =
+                accountName.value.trim();
+
+            const username =
+                accountUsername.value.trim();
+
+            const password =
+                accountPassword.value;
+
+            const region =
+                accountRegion.value;
+
+            if (!name) {
+
+                alert(
+                    'Escribe un nombre para la cuenta.'
+                );
+
+                accountName.focus();
+
+                return;
+            }
+
+            if (!username) {
+
+                alert(
+                    'Escribe el correo de la cuenta.'
+                );
+
+                accountUsername.focus();
+
+                return;
+            }
+
+            if (!password) {
+
+                alert(
+                    'Escribe la contraseña de la cuenta.'
+                );
+
+                accountPassword.focus();
+
+                return;
+            }
+
+            ipcRenderer.send(
+                'accounts:add',
+                {
+
+                    name,
+
+                    username,
+
+                    password,
+
+                    region
+                }
+            );
+
+            closeAddModal();
+        }
+
+        // ====================================================
+        // INICIAR SELECCIONADAS
+        // ====================================================
+
+        function startSelected() {
+
+            const checkboxes =
+                document.querySelectorAll(
+                    '#accounts input[type="checkbox"]:checked'
+                );
+
+            const accountIds =
+                Array.from(
+                    checkboxes
+                ).map(
+                    checkbox =>
+                        Number(
+                            checkbox.value
+                        )
+                );
+
+            if (
+                accountIds.length === 0
+            ) {
+
+                alert(
+                    'Selecciona al menos una cuenta.'
+                );
+
+                return;
+            }
+
+            ipcRenderer.send(
+                'accounts:start',
+                accountIds
+            );
+        }
+
+        // ====================================================
+        // MOSTRAR / OCULTAR CONTRASEÑA
+        // ====================================================
+
+        document
+            .getElementById(
+                'showPasswordButton'
+            )
+            .addEventListener(
+                'click',
+                () => {
+
+                    if (
+                        accountPassword.type ===
+                        'password'
+                    ) {
+
+                        accountPassword.type =
+                            'text';
+
+                        document
+                            .getElementById(
+                                'showPasswordButton'
+                            )
+                            .textContent =
+                            'Ocultar';
+
+                    } else {
+
+                        accountPassword.type =
+                            'password';
+
+                        document
+                            .getElementById(
+                                'showPasswordButton'
+                            )
+                            .textContent =
+                            'Mostrar';
+                    }
+                }
+            );
+
+        // ====================================================
+        // BOTONES
+        // ====================================================
+
+        document
+            .getElementById(
+                'addButton'
+            )
+            .addEventListener(
+                'click',
+                openAddModal
+            );
+
+        document
+            .getElementById(
+                'cancelButton'
+            )
+            .addEventListener(
+                'click',
+                closeAddModal
+            );
+
+        document
+            .getElementById(
+                'saveButton'
+            )
+            .addEventListener(
+                'click',
+                saveAccount
+            );
+
+        document
+            .getElementById(
+                'startButton'
+            )
+            .addEventListener(
+                'click',
+                startSelected
+            );
+
+        // ====================================================
+        // TECLADO
+        // ====================================================
+
+        accountPassword.addEventListener(
+            'keydown',
+            event => {
+
+                if (
+                    event.key === 'Enter'
+                ) {
+
+                    saveAccount();
+                }
+
+                if (
+                    event.key === 'Escape'
+                ) {
+
+                    closeAddModal();
+                }
+            }
+        );
+
+        // ====================================================
+        // ACTUALIZAR CUENTAS
+        // ====================================================
+
+        ipcRenderer.on(
+            'accounts:updated',
+            () => {
+
+                loadAccounts();
+
+            }
+        );
+
+        // ====================================================
+        // INICIALIZAR
+        // ====================================================
+
+        loadAccounts();
+
+    </script>
+
+</body>
+
+</html>
